@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VCF Network | Admin</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-container {
+      max-width: 500px;
+      margin: 60px auto;
+      padding: 24px;
+    }
+
+    .admin-card {
+      background: #14251f;
+      border: 1px solid #29483b;
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .admin-card input {
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0;
+      border-radius: 8px;
+      border: 1px solid #456052;
+      background: #0b1712;
+      color: white;
+      box-sizing: border-box;
+    }
+
+    .admin-card button {
+      width: 100%;
+      padding: 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #8ce0ae;
+      color: #102018;
+      font-weight: bold;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    #admin-message {
+      margin-top: 15px;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="admin-container">
+    <div class="admin-card">
+      <h1>VCF Network</h1>
+      <p>Private administrator dashboard</p>
+
+      <label for="admin-token">Admin access token</label>
+      <input
+        type="password"
+        id="admin-token"
+        placeholder="Enter your admin token"
+        autocomplete="off"
+      >
+
+      <button id="login-button">Access Dashboard</button>
+
+      <div id="admin-dashboard" hidden>
+        <h2>Registration Overview</h2>
+        <h1 id="total-count">— / 500</h1>
+        <p id="remaining-count"></p>
+
+        <button id="download-button">
+          Download VCF Contacts
+        </button>
+      </div>
+
+      <p id="admin-message"></p>
+    </div>
+  </main>
+
+  <script>
+    const API_URL =
+      "https://vcf-network-api.giddy6244.workers.dev";
+
+    const tokenInput = document.getElementById("admin-token");
+    const loginButton = document.getElementById("login-button");
+    const dashboard = document.getElementById("admin-dashboard");
+    const message = document.getElementById("admin-message");
+
+    let adminToken = "";
+
+    loginButton.addEventListener("click", async () => {
+      adminToken = tokenInput.value.trim();
+
+      if (!adminToken) {
+        message.textContent = "Enter your admin token.";
+        return;
+      }
+
+      message.textContent = "Checking access...";
+
+      try {
+        const response = await fetch(
+          API_URL + "/admin/contacts",
+          {
+            headers: {
+              Authorization: "Bearer " + adminToken
+            }
+          }
+        );
+
+        if (response.status === 401) {
+          message.textContent = "Invalid admin token.";
+          adminToken = "";
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error("Unable to verify access.");
+        }
+
+        const countResponse = await fetch(API_URL + "/count");
+        const countData = await countResponse.json();
+
+        document.getElementById("total-count").textContent =
+          countData.count + " / 500";
+
+        document.getElementById("remaining-count").textContent =
+          (500 - countData.count) + " places remaining";
+
+        dashboard.hidden = false;
+        message.textContent = "Admin access verified.";
+        tokenInput.value = "";
+      } catch (error) {
+        message.textContent = error.message;
+      }
+    });
+
+    document.getElementById("download-button")
+      .addEventListener("click", async () => {
+        message.textContent = "Preparing VCF file...";
+
+        try {
+          const response = await fetch(
+            API_URL + "/admin/contacts",
+            {
+              headers: {
+                Authorization: "Bearer " + adminToken
+              }
+            }
+          );
+
+          if (!response.ok) {
+            throw new Error("VCF download failed.");
+          }
+
+          const blob = await response.blob();
+          const downloadUrl = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+
+          link.href = downloadUrl;
+          link.download = "VCF-Network-Contacts.vcf";
+          link.click();
+
+          URL.revokeObjectURL(downloadUrl);
+          message.textContent = "VCF download started.";
+        } catch (error) {
+          message.textContent = error.message;
+        }
+      });
+  </script>
+</body>
+</html>
