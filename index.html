@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101c18">
+
+  <title>VCF Network | 500 Connections</title>
+
+  <meta name="description" content="Join the VCF Network and become part of a community of 500 connections.">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+
+    <a href="#" class="logo">
+      VCF<span>NETWORK</span>
+    </a>
+
+    <div class="target-badge">
+      500 TARGET
+    </div>
+
+  </header>
+
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+      <div class="eyebrow">
+        ● THE CONNECTION PROJECT
+      </div>
+
+      <h1>
+        One Network.<br>
+        <span>500 Connections.</span>
+      </h1>
+
+      <p class="description">
+        Imagine having 500 new contacts in one network.
+        Register your details, join the community and
+        connect with other participants.
+      </p>
+
+    </section>
+
+
+    <!-- REGISTRATION PROGRESS -->
+    <section class="progress-card">
+
+      <div class="progress-heading">
+
+        <span>Registration progress</span>
+
+        <strong id="progress-count">
+          0 / 500
+        </strong>
+
+      </div>
+
+      <div class="progress-track">
+
+        <div
+          class="progress-fill"
+          id="progress-fill">
+        </div>
+
+      </div>
+
+      <p id="progress-message">
+        500 places available
+      </p>
+
+    </section>
+
+
+    <!-- REGISTRATION FORM -->
+    <section class="form-card">
+
+      <div class="form-heading">
+
+        <h2>Join the network</h2>
+
+        <p>
+          Enter your details to reserve your place.
+        </p>
+
+      </div>
+
+
+      <form id="registration-form">
+
+        <!-- FULL NAME -->
+        <label for="name">
+          Full name
+        </label>
+
+        <input
+          type="text"
+          id="name"
+          placeholder="Enter your full name"
+          maxlength="60"
+          autocomplete="name"
+          required
+        >
+
+
+        <!-- PHONE NUMBER -->
+        <label for="phone">
+          WhatsApp phone number
+        </label>
+
+        <input
+          type="tel"
+          id="phone"
+          placeholder="+2348012345678"
+          autocomplete="tel"
+          required
+        >
+
+
+        <!-- CONSENT -->
+        <div class="consent">
+
+          <input
+            type="checkbox"
+            id="consent"
+            required
+          >
+
+          <label for="consent">
+
+            I voluntarily agree that my name and
+            phone number can be included in the
+            shared VCF contact file and accessed
+            by other participating members.
+
+          </label>
+
+        </div>
+
+
+        <!-- RECAPTCHA -->
+        <div id="recaptcha-container"></div>
+
+
+        <!-- SUBMIT -->
+        <button
+          type="submit"
+          id="submit-button"
+        >
+          REGISTER NOW →
+        </button>
+
+
+        <!-- FORM MESSAGE -->
+        <p id="form-message" role="status"></p>
+
+      </form>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="info">
+
+      <h2>How it works</h2>
+
+      <div>
+        01
+        <span>Submit your contact information.</span>
+      </div>
+
+      <div>
+        02
+        <span>Verify your phone number.</span>
+      </div>
+
+      <div>
+        03
+        <span>Join the WhatsApp community.</span>
+      </div>
+
+      <div>
+        04
+        <span>Wait for the 500-person target.</span>
+      </div>
+
+      <div>
+        05
+        <span>Receive an update when the network is complete.</span>
+      </div>
+
+    </section>
+
+
+    <!-- PRIVACY INFORMATION -->
+    <section class="privacy-card">
+
+      <h3>Your information matters.</h3>
+
+      <p>
+        Your registration details are stored securely.
+        Only participants who have agreed to contact
+        sharing will be included in the shared VCF file.
+        The complete downloadable VCF file is restricted
+        to the network administrator.
+      </p>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    <p>VCF NETWORK © 2026</p>
+
+    <p>
+      One Network. 500 Connections.
+    </p>
+
+  </footer>
+
+
+  <!-- FIREBASE JAVASCRIPT -->
+  <script type="module" src="app.js"></script>
+
+</body>
+</html>
